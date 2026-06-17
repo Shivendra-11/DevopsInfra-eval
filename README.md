@@ -6,8 +6,8 @@ Six-task DevOps and infrastructure evaluation harness with an AI orchestrator ag
 
 | Link | URL |
 |------|-----|
-| **Services hub** (all task UIs) | https://dashboard-gules-phi-95.vercel.app/hub |
 | **Eval dashboard** (reports) | https://dashboard-gules-phi-95.vercel.app/ |
+| **Services hub** (all task UIs) | https://dashboard-gules-phi-95.vercel.app/hub |
 
 Anyone can open these links without cloning the repo. After you run new eval tasks locally, redeploy with `./deploy.sh` to refresh the public reports.
 
