@@ -1,0 +1,2 @@
+Cluster apply skipped — Docker/kind not available in build environment.
+Manifest YAML validation passed (5 files). See dry-run.log.

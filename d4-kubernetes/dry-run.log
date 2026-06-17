@@ -1,0 +1,6 @@
+OK manifests/configmap.yaml
+OK manifests/deployment.yaml
+OK manifests/ingress.yaml
+OK manifests/namespace.yaml
+OK manifests/service.yaml
+Validated 5 manifests
