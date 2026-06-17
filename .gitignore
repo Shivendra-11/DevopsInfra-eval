@@ -9,6 +9,7 @@ __pycache__/
 *.pyc
 .DS_Store
 .dashboard/dist/
+dashboard/dist/
 dashboard-dist.zip
 
 # Secrets & local env (commit .env.example only)

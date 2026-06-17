@@ -37,7 +37,8 @@ export VERCEL_TOKEN="paste-your-vercel-token-here"
 After success:
 
 ```
-https://devops-infra-eval.vercel.app/hub
+https://devopsinfra-dash.vercel.app/
+https://devopsinfra-dash.vercel.app/hub
 ```
 
 (Exact URL is printed by `./deploy.sh` and saved in `.devopsinfra/DEPLOY-LINK.txt`)

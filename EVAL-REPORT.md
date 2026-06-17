@@ -27,5 +27,5 @@
 
 ## Dashboard
 
-http://localhost:5173  
-Run `./serve-eval-dashboard.sh` to start.
+**Live:** https://devopsinfra-dash.vercel.app/  
+**Local:** http://localhost:5173 — run `./serve-eval-dashboard.sh`

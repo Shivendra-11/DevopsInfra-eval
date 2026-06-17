@@ -21,4 +21,12 @@ done
 echo "Reports copied to dashboard/public/reports/"
 cd "$ROOT/dashboard"
 npm run build
+
+# SPA routing for static hosts (Vercel prebuilt deploy reads this from dist/)
+cat > dist/vercel.json <<'EOF'
+{
+  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+}
+EOF
+
 echo "Built: $ROOT/dashboard/dist/"

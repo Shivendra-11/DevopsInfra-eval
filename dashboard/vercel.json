@@ -1,4 +1,5 @@
 {
+  "name": "devopsinfra-dash",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "framework": "vite",

@@ -4,10 +4,16 @@ Six-task DevOps and infrastructure evaluation harness with an AI orchestrator ag
 
 ## Live deployment
 
+**Eval dashboard (reports):** [https://devopsinfra-dash.vercel.app/](https://devopsinfra-dash.vercel.app/)
+
+**Services hub (all task UIs):** [https://devopsinfra-dash.vercel.app/hub](https://devopsinfra-dash.vercel.app/hub)
+
 | Link | URL |
 |------|-----|
-| **Eval dashboard** (reports) | https://dashboard-gules-phi-95.vercel.app/ |
-| **Services hub** (all task UIs) | https://dashboard-gules-phi-95.vercel.app/hub |
+| **Eval dashboard** (reports) | [devopsinfra-dash.vercel.app](https://devopsinfra-dash.vercel.app/) |
+| **Services hub** (all task UIs) | [devopsinfra-dash.vercel.app/hub](https://devopsinfra-dash.vercel.app/hub) |
+
+**Current score:** 3/6 PASS · 3 WARN · 0 FAIL
 
 Anyone can open these links without cloning the repo. After you run new eval tasks locally, redeploy with `./deploy.sh` to refresh the public reports.
 
@@ -79,8 +85,8 @@ Each task folder contains source code, verification scripts, `REPORT.json`, and 
 ### 1. Clone and install
 
 ```bash
-git clone <your-repo-url>
-cd Devops-eval
+git clone https://github.com/Shivendra-11/DevopsInfra-eval.git
+cd DevopsInfra-eval
 
 ./install-devopsinfra.sh
 ```
@@ -173,8 +179,10 @@ Devops-eval/
 
 ## Deploy to Vercel (update public link)
 
+Public URL: **https://devopsinfra-dash.vercel.app/**
+
 ```bash
-# VERCEL_TOKEN in .env or: export VERCEL_TOKEN="..."
+# Add VERCEL_TOKEN and VERCEL_INSECURE_TLS=1 to .env first
 ./deploy.sh
 ```
 

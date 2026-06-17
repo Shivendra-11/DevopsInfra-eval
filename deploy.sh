@@ -13,6 +13,8 @@ source "$ROOT/scripts/load-env.sh"
 load_root_env "$ROOT"
 LINK_FILE="$ROOT/.devopsinfra/DEPLOY-LINK.txt"
 LOG="$ROOT/.devopsinfra/deploy.log"
+PROJECT_NAME="${VERCEL_PROJECT_NAME:-devopsinfra-dash}"
+CANONICAL_URL="https://${PROJECT_NAME}.vercel.app"
 
 setup_node_tls() {
   if [ -z "${NODE_EXTRA_CA_CERTS:-}" ] && [ "$(uname -s)" = "Darwin" ]; then
@@ -29,14 +31,48 @@ setup_node_tls() {
   fi
 }
 
+ensure_vercel_project_link() {
+  local vercel_dir="$ROOT/dashboard/.vercel"
+  local linked=""
+  if [ -f "$vercel_dir/project.json" ]; then
+    linked=$(python3 -c "import json; print(json.load(open('$vercel_dir/project.json')).get('projectName',''))" 2>/dev/null || true)
+  fi
+  if [ -n "$linked" ] && [ "$linked" != "$PROJECT_NAME" ]; then
+    echo "[deploy] Unlinking old Vercel project '$linked' → '$PROJECT_NAME'"
+    rm -rf "$vercel_dir"
+  fi
+}
+
 run_vercel_deploy() {
-  local -a args=(deploy --prod --yes)
+  local -a args=(deploy dist --prod --yes --name "$PROJECT_NAME")
   if [ -n "${VERCEL_TOKEN:-}" ]; then
     args+=(--token "$VERCEL_TOKEN")
   fi
   cd "$ROOT/dashboard"
-  # Upload source + public/reports; Vercel runs npm run build remotely
+  # Deploy prebuilt dist/ (reports baked in locally — no remote rebuild)
   npx --yes vercel "${args[@]}"
+}
+
+alias_canonical_url() {
+  local deployment_url="$1"
+  if [ -z "$deployment_url" ]; then
+    echo "$CANONICAL_URL"
+    return
+  fi
+  if [[ "$deployment_url" == *"${PROJECT_NAME}"* ]]; then
+    echo "$CANONICAL_URL"
+    return
+  fi
+  local -a args=(alias set "$deployment_url" "${PROJECT_NAME}.vercel.app")
+  if [ -n "${VERCEL_TOKEN:-}" ]; then
+    args+=(--token "$VERCEL_TOKEN")
+  fi
+  cd "$ROOT/dashboard"
+  if npx --yes vercel "${args[@]}" >>"$LOG" 2>&1; then
+    echo "$CANONICAL_URL"
+  else
+    echo "$deployment_url"
+  fi
 }
 
 extract_url() {
@@ -57,23 +93,33 @@ print_success() {
   echo ""
   echo "══════════════════════════════════════════════════════════"
   echo "  PERMANENT LINK (share anytime):"
-  echo "  ${url}/hub"
+  echo "  ${url}/"
   echo ""
-  echo "  Dashboard: ${url}/"
+  echo "  Services hub: ${url}/hub"
   echo "══════════════════════════════════════════════════════════"
   echo ""
   echo "Saved to .devopsinfra/DEPLOY-LINK.txt"
 }
 
 if [ -z "${VERCEL_TOKEN:-}" ] && ! npx vercel whoami &>/dev/null 2>&1; then
-  echo "Set your Vercel token first:"
-  echo "  export VERCEL_TOKEN=\"...\"   # https://vercel.com/account/tokens"
+  echo "Vercel token missing."
+  echo ""
+  echo "1. Create a token: https://vercel.com/account/tokens"
+  echo "2. Open .env and set:"
+  echo "     VERCEL_TOKEN=your-token-here"
+  echo "     VERCEL_INSECURE_TLS=1"
+  echo "3. Run again: ./deploy.sh"
+  echo ""
+  echo "Or one-time in terminal:"
+  echo "  export VERCEL_TOKEN=\"...\""
+  echo "  ./deploy.sh"
   exit 1
 fi
 
 chmod +x "$ROOT/scripts/build-for-deploy.sh"
 "$ROOT/scripts/build-for-deploy.sh"
 mkdir -p "$ROOT/.devopsinfra"
+ensure_vercel_project_link
 setup_node_tls
 
 echo "Deploying to Vercel..."
@@ -90,10 +136,18 @@ else
 fi
 
 URL=$(extract_url)
+if [ -n "$URL" ]; then
+  URL=$(alias_canonical_url "$URL")
+fi
 if [ -z "$URL" ]; then
-  echo "Check https://vercel.com/dashboard — project may be deployed as 'dashboard'"
-  grep -iE 'https://|Production|Deployed' "$LOG" | tail -5 || true
+  echo "Check https://vercel.com/dashboard — project: ${PROJECT_NAME}"
+  grep -iE 'https://|Production|Deployed|Error|error' "$LOG" | tail -10 || true
   exit 1
+fi
+
+# Verify the site is reachable (not a bare 404)
+if ! curl -sf -o /dev/null -w "%{http_code}" "${URL}/" | grep -qE '^200$'; then
+  echo "[deploy] Warning: ${URL}/ did not return HTTP 200 — check Vercel dashboard"
 fi
 
 print_success "$URL"
