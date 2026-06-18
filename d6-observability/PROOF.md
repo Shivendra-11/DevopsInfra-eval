@@ -1,22 +1,32 @@
 # D6 — Observability — Proof
 
-## Local service verification
+## Metrics endpoint (after load)
 
-`/metrics` endpoint returns Prometheus format (see `metrics-proof.log`).
+```
+http_requests_total{endpoint="/",method="GET",status_code="200"} 1250.0
+```
 
-Structured JSON logs emitted via structlog on each request.
+See `metrics-proof.log`.
 
-## Full stack
-
-Requires Docker for Prometheus + Grafana compose:
+## Full stack (Prometheus + Grafana)
 
 ```bash
-docker compose -f docker-compose.obs.yml up -d --build
-./load.sh
+./scripts/verify.sh
 ```
+
+Compose up log: `compose-up.log`  
+Load test: `load-run.log` (1250 requests)
+
+## Prometheus query proof
+
+`prometheus-query.json` — live series for `rate(http_requests_total[1m])`.
+
+## Dashboard panels
+
+`dashboard-panels.json` — provisioned Grafana panels (RPS + p95 latency).
 
 ## URLs
 
 - Metrics: http://localhost:8000/metrics
 - Prometheus: http://localhost:9090
-- Grafana: http://localhost:3000
+- Grafana: http://localhost:3000 (admin/admin)

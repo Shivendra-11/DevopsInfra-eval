@@ -10,8 +10,9 @@ curl http://localhost:8000/health
 ## End-to-end test
 
 ```bash
-chmod +x tests/e2e_test.sh
-./tests/e2e_test.sh
+chmod +x tests/e2e_test.sh scripts/verify.sh
+./scripts/verify.sh   # preferred — auto-loads images if needed
+# or: ./tests/e2e_test.sh
 ```
 
 ## Teardown

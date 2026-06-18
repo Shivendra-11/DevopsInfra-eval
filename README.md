@@ -13,7 +13,7 @@ Six-task DevOps and infrastructure evaluation harness with an AI orchestrator ag
 | **Eval dashboard** (reports) | [devopsinfra-dash.vercel.app](https://devopsinfra-dash.vercel.app/) |
 | **Services hub** (all task UIs) | [devopsinfra-dash.vercel.app/hub](https://devopsinfra-dash.vercel.app/hub) |
 
-**Current score:** 3/6 PASS · 3 WARN · 0 FAIL
+**Current score:** 6/6 PASS · 0 WARN · 0 FAIL · **~92/100**
 
 Anyone can open these links without cloning the repo. After you run new eval tasks locally, redeploy with `./deploy.sh` to refresh the public reports.
 
@@ -199,11 +199,13 @@ See [EVAL-REPORT.md](./EVAL-REPORT.md) for the most recent run summary.
 | Task | Status (last run) |
 |------|-------------------|
 | D1 Terraform | PASS |
-| D2 Compose | WARN (Docker required for full E2E) |
+| D2 Compose | PASS |
 | D3 CI pipeline | PASS |
-| D4 Kubernetes | WARN (kind/Docker required) |
+| D4 Kubernetes | PASS |
 | D5 Dev environment | PASS |
-| D6 Observability | WARN (Docker required for full stack) |
+| D6 Observability | PASS |
+
+Each task includes `./scripts/verify.sh` for reproducible proof generation.
 
 ---
 

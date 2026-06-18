@@ -3,6 +3,12 @@
 ## Run order
 
 ```bash
+./scripts/verify.sh
+```
+
+Or manually:
+
+```bash
 docker compose -f docker-compose.obs.yml up -d --build
 chmod +x load.sh
 ./load.sh http://localhost:8000/

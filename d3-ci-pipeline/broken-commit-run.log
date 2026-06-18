@@ -1,13 +1,18 @@
-=== Failure demo (broken commit) ===
-[1mapp/bad.py[0m[36m:[0m1[36m:[0m9[36m:[0m SyntaxError: Expected a parameter or the end of the parameter list
-[1;38;5;12m  |[0m
-[1;38;5;12m1 |[0m def bad(:
-[1;38;5;12m  |[0m[1;38;5;9m         ^[0m
-[1;38;5;12m  |[0m
+=== Failure demo ===
+[1m[91minvalid-syntax: [0m[1mExpected a parameter or the end of the parameter list[0m
+ [1m[94m-->[0m /tmp/bad.py:1:9
+  [1m[94m|[0m
+[1m[94m1 |[0m def bad(:
+  [1m[94m|[0m         [1m[91m^[0m
+[1m[94m2 |[0m     pass
+  [1m[94m|[0m
 
-[1mapp/bad.py[0m[36m:[0m2[36m:[0m1[36m:[0m SyntaxError: unexpected EOF while parsing
-[1;38;5;12m  |[0m
-[1;38;5;12m1 |[0m def bad(:
-[1;38;5;12m  |[0m
+[1m[91minvalid-syntax: [0m[1mExpected `)`, found newline[0m
+ [1m[94m-->[0m /tmp/bad.py:1:10
+  [1m[94m|[0m
+[1m[94m1 |[0m def bad(:
+  [1m[94m|[0m          [1m[91m^[0m
+[1m[94m2 |[0m     pass
+  [1m[94m|[0m
 
 Found 2 errors.

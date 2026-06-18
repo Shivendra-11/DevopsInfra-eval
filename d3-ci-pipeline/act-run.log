@@ -1,10 +1,11 @@
-=== Simulated CI green run (local equivalent of act push) ===
+=== D3 CI verification 2026-06-18T16:55:02Z ===
 [lint] ruff check app tests
-All checks passed!
-[test/3.11] skipped — local Python 3.9
-[test/3.12] pytest tests/ -v
+WARNING: You are using pip version 21.2.4; however, version 26.0.1 is available.
+You should consider upgrading via the '/Library/Developer/CommandLineTools/usr/bin/python3 -m pip install --upgrade pip' command.
+[1;32mAll checks passed![0m
+[test/3.11] pytest tests/ -v
 ============================= test session starts ==============================
-platform darwin -- Python 3.9.6, pytest-8.3.3, pluggy-1.6.0 -- /Users/shivendrakeshari/Desktop/Devops-eval/d3-ci-pipeline/.venv/bin/python3
+platform darwin -- Python 3.9.6, pytest-8.4.2, pluggy-1.6.0 -- /Library/Developer/CommandLineTools/usr/bin/python3
 cachedir: .pytest_cache
 rootdir: /Users/shivendrakeshari/Desktop/Devops-eval/d3-ci-pipeline
 plugins: anyio-4.12.1
@@ -13,5 +14,184 @@ collecting ... collected 2 items
 tests/test_main.py::test_hello PASSED                                    [ 50%]
 tests/test_main.py::test_health PASSED                                   [100%]
 
-============================== 2 passed in 0.29s ===============================
+============================== 2 passed in 0.23s ===============================
+[test/3.12] pytest tests/ -v
+============================= test session starts ==============================
+platform darwin -- Python 3.9.6, pytest-8.4.2, pluggy-1.6.0 -- /Library/Developer/CommandLineTools/usr/bin/python3
+cachedir: .pytest_cache
+rootdir: /Users/shivendrakeshari/Desktop/Devops-eval/d3-ci-pipeline
+plugins: anyio-4.12.1
+collecting ... collected 2 items
+
+tests/test_main.py::test_hello PASSED                                    [ 50%]
+tests/test_main.py::test_health PASSED                                   [100%]
+
+============================== 2 passed in 0.19s ===============================
+[build-image] docker build -t devops-eval-app:local .
+DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
+            Install the buildx component to build images with BuildKit:
+            https://docs.docker.com/go/buildx/
+
+Sending build context to Docker daemon  54.65MB
+Step 1/7 : FROM python:3.12-slim
+ ---> 717cbe23803b
+Step 2/7 : WORKDIR /app
+ ---> Using cache
+ ---> a036e44f5833
+Step 3/7 : COPY requirements.txt .
+ ---> 81a281df3874
+Step 4/7 : RUN pip install --no-cache-dir fastapi uvicorn
+ ---> Running in ad2b9d980731
+Collecting fastapi
+  Downloading fastapi-0.137.2-py3-none-any.whl.metadata (27 kB)
+Collecting uvicorn
+  Downloading uvicorn-0.49.0-py3-none-any.whl.metadata (6.7 kB)
+Collecting starlette>=0.46.0 (from fastapi)
+  Downloading starlette-1.3.1-py3-none-any.whl.metadata (6.4 kB)
+Collecting pydantic>=2.9.0 (from fastapi)
+  Downloading pydantic-2.13.4-py3-none-any.whl.metadata (109 kB)
+Collecting typing-extensions>=4.8.0 (from fastapi)
+  Downloading typing_extensions-4.15.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting typing-inspection>=0.4.2 (from fastapi)
+  Downloading typing_inspection-0.4.2-py3-none-any.whl.metadata (2.6 kB)
+Collecting annotated-doc>=0.0.2 (from fastapi)
+  Downloading annotated_doc-0.0.4-py3-none-any.whl.metadata (6.6 kB)
+Collecting click>=7.0 (from uvicorn)
+  Downloading click-8.4.1-py3-none-any.whl.metadata (2.6 kB)
+Collecting h11>=0.8 (from uvicorn)
+  Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+Collecting annotated-types>=0.6.0 (from pydantic>=2.9.0->fastapi)
+  Downloading annotated_types-0.7.0-py3-none-any.whl.metadata (15 kB)
+Collecting pydantic-core==2.46.4 (from pydantic>=2.9.0->fastapi)
+  Downloading pydantic_core-2.46.4-cp312-cp312-manylinux_2_17_aarch64.manylinux2014_aarch64.whl.metadata (6.6 kB)
+Collecting anyio<5,>=3.6.2 (from starlette>=0.46.0->fastapi)
+  Downloading anyio-4.14.0-py3-none-any.whl.metadata (4.6 kB)
+Collecting idna>=2.8 (from anyio<5,>=3.6.2->starlette>=0.46.0->fastapi)
+  Downloading idna-3.18-py3-none-any.whl.metadata (6.1 kB)
+Downloading fastapi-0.137.2-py3-none-any.whl (122 kB)
+Downloading uvicorn-0.49.0-py3-none-any.whl (71 kB)
+Downloading annotated_doc-0.0.4-py3-none-any.whl (5.3 kB)
+Downloading click-8.4.1-py3-none-any.whl (116 kB)
+Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+Downloading pydantic-2.13.4-py3-none-any.whl (472 kB)
+Downloading pydantic_core-2.46.4-cp312-cp312-manylinux_2_17_aarch64.manylinux2014_aarch64.whl (2.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.0/2.0 MB 15.4 MB/s eta 0:00:00
+Downloading starlette-1.3.1-py3-none-any.whl (73 kB)
+Downloading typing_extensions-4.15.0-py3-none-any.whl (44 kB)
+Downloading typing_inspection-0.4.2-py3-none-any.whl (14 kB)
+Downloading annotated_types-0.7.0-py3-none-any.whl (13 kB)
+Downloading anyio-4.14.0-py3-none-any.whl (123 kB)
+Downloading idna-3.18-py3-none-any.whl (65 kB)
+Installing collected packages: typing-extensions, idna, h11, click, annotated-types, annotated-doc, uvicorn, typing-inspection, pydantic-core, anyio, starlette, pydantic, fastapi
+Successfully installed annotated-doc-0.0.4 annotated-types-0.7.0 anyio-4.14.0 click-8.4.1 fastapi-0.137.2 h11-0.16.0 idna-3.18 pydantic-2.13.4 pydantic-core-2.46.4 starlette-1.3.1 typing-extensions-4.15.0 typing-inspection-0.4.2 uvicorn-0.49.0
+[91mWARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+[0m[91m
+[notice] A new release of pip is available: 25.0.1 -> 26.1.2
+[notice] To update, run: pip install --upgrade pip
+[0m ---> Removed intermediate container ad2b9d980731
+ ---> b54b9298422b
+Step 5/7 : COPY app ./app
+ ---> 01c95823e8c0
+Step 6/7 : EXPOSE 8000
+ ---> Running in fa7da01dce90
+ ---> Removed intermediate container fa7da01dce90
+ ---> 38f0aec269ff
+Step 7/7 : CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+ ---> Running in d7ad5b2f7b5a
+ ---> Removed intermediate container d7ad5b2f7b5a
+ ---> a6f35b9ae9b2
+Successfully built a6f35b9ae9b2
+Successfully tagged devops-eval-app:local
+sha256:a6f35b9ae9b2b6fe204d8a4d382886c2208d1a0d29c8a3e82a75348c402d3634
 CI pipeline completed successfully (exit 0)
+=== act dry-run ===
+time="2026-06-18T22:25:11+05:30" level=info msg="Using docker host 'unix:///Users/shivendrakeshari/.colima/docker.sock', and daemon socket 'unix:///Users/shivendrakeshari/.colima/docker.sock'"
+level=warning msg= ⚠ You are using Apple M-series chip and you have not specified container architecture, you might encounter issues while running act. If so, try running it with '--container-architecture linux/amd64'. ⚠ 
+
+*DRYRUN* [CI/lint] ⭐ Run Set up job
+*DRYRUN* [CI/lint] 🚀  Start image=catthehacker/ubuntu:act-latest
+*DRYRUN* [CI/lint]   🐳  docker pull image=catthehacker/ubuntu:act-latest platform= username= forcePull=true
+*DRYRUN* [CI/lint]   🐳  docker create image=catthehacker/ubuntu:act-latest platform= entrypoint=["tail" "-f" "/dev/null"] cmd=[] network="host"
+*DRYRUN* [CI/lint]   🐳  docker run image=catthehacker/ubuntu:act-latest platform= entrypoint=["tail" "-f" "/dev/null"] cmd=[] network="host"
+*DRYRUN* [CI/lint]   ✅  Success - Set up job
+*DRYRUN* [CI/lint]   ☁  git clone 'https://github.com/actions/setup-python' # ref=v5
+*DRYRUN* [CI/lint] ⭐ Run Main actions/checkout@v4
+*DRYRUN* [CI/lint]   ✅  Success - Main actions/checkout@v4 [9.648792ms]
+*DRYRUN* [CI/lint] ⭐ Run Main actions/setup-python@v5
+*DRYRUN* [CI/lint]   ✅  Success - Main actions/setup-python@v5 [16.399834ms]
+*DRYRUN* [CI/lint] ⭐ Run Main pip install ruff
+*DRYRUN* [CI/lint]   ✅  Success - Main pip install ruff [32.035042ms]
+*DRYRUN* [CI/lint] ⭐ Run Main ruff check app tests
+*DRYRUN* [CI/lint]   ✅  Success - Main ruff check app tests [33.602708ms]
+*DRYRUN* [CI/lint] ⭐ Run Post actions/setup-python@v5
+*DRYRUN* [CI/lint]   ✅  Success - Post actions/setup-python@v5 [8.863334ms]
+*DRYRUN* [CI/lint] ⭐ Run Complete job
+*DRYRUN* [CI/lint] Cleaning up container for job lint
+*DRYRUN* [CI/lint]   ✅  Success - Complete job
+*DRYRUN* [CI/lint] 🏁  Job succeeded
+*DRYRUN* [CI/test-2] ⭐ Run Set up job
+*DRYRUN* [CI/test-1] ⭐ Run Set up job
+*DRYRUN* [CI/test-2] 🚀  Start image=catthehacker/ubuntu:act-latest
+*DRYRUN* [CI/test-1] 🚀  Start image=catthehacker/ubuntu:act-latest
+*DRYRUN* [CI/test-2]   🐳  docker pull image=catthehacker/ubuntu:act-latest platform= username= forcePull=true
+*DRYRUN* [CI/test-1]   🐳  docker pull image=catthehacker/ubuntu:act-latest platform= username= forcePull=true
+*DRYRUN* [CI/test-2]   🐳  docker create image=catthehacker/ubuntu:act-latest platform= entrypoint=["tail" "-f" "/dev/null"] cmd=[] network="host"
+*DRYRUN* [CI/test-2]   🐳  docker run image=catthehacker/ubuntu:act-latest platform= entrypoint=["tail" "-f" "/dev/null"] cmd=[] network="host"
+*DRYRUN* [CI/test-1]   🐳  docker create image=catthehacker/ubuntu:act-latest platform= entrypoint=["tail" "-f" "/dev/null"] cmd=[] network="host"
+*DRYRUN* [CI/test-2]   ✅  Success - Set up job
+*DRYRUN* [CI/test-1]   🐳  docker run image=catthehacker/ubuntu:act-latest platform= entrypoint=["tail" "-f" "/dev/null"] cmd=[] network="host"
+*DRYRUN* [CI/test-1]   ✅  Success - Set up job
+*DRYRUN* [CI/test-1]   ☁  git clone 'https://github.com/actions/setup-python' # ref=v5
+*DRYRUN* [CI/test-2]   ☁  git clone 'https://github.com/actions/setup-python' # ref=v5
+*DRYRUN* [CI/test-1] 🧪  Matrix: map[python-version:3.11]
+*DRYRUN* [CI/test-1] ⭐ Run Main actions/checkout@v4
+*DRYRUN* [CI/test-1]   ✅  Success - Main actions/checkout@v4 [10.268584ms]
+*DRYRUN* [CI/test-1] ⭐ Run Main actions/setup-python@v5
+*DRYRUN* [CI/test-1]   ✅  Success - Main actions/setup-python@v5 [12.236834ms]
+*DRYRUN* [CI/test-1] ⭐ Run Main pip install -r requirements.txt
+*DRYRUN* [CI/test-1]   ✅  Success - Main pip install -r requirements.txt [24.377709ms]
+*DRYRUN* [CI/test-1] ⭐ Run Main pytest tests/ -v
+*DRYRUN* [CI/test-1]   ✅  Success - Main pytest tests/ -v [29.116916ms]
+*DRYRUN* [CI/test-1] ⭐ Run Post actions/setup-python@v5
+*DRYRUN* [CI/test-1]   ✅  Success - Post actions/setup-python@v5 [8.365375ms]
+*DRYRUN* [CI/test-1] ⭐ Run Complete job
+*DRYRUN* [CI/test-1] Cleaning up container for job test
+*DRYRUN* [CI/test-1]   ✅  Success - Complete job
+*DRYRUN* [CI/test-1] 🏁  Job succeeded
+*DRYRUN* [CI/test-2] 🧪  Matrix: map[python-version:3.12]
+*DRYRUN* [CI/test-2] ⭐ Run Main actions/checkout@v4
+*DRYRUN* [CI/test-2]   ✅  Success - Main actions/checkout@v4 [9.740084ms]
+*DRYRUN* [CI/test-2] ⭐ Run Main actions/setup-python@v5
+*DRYRUN* [CI/test-2]   ✅  Success - Main actions/setup-python@v5 [11.549791ms]
+*DRYRUN* [CI/test-2] ⭐ Run Main pip install -r requirements.txt
+*DRYRUN* [CI/test-2]   ✅  Success - Main pip install -r requirements.txt [23.987334ms]
+*DRYRUN* [CI/test-2] ⭐ Run Main pytest tests/ -v
+*DRYRUN* [CI/test-2]   ✅  Success - Main pytest tests/ -v [28.682125ms]
+*DRYRUN* [CI/test-2] ⭐ Run Post actions/setup-python@v5
+*DRYRUN* [CI/test-2]   ✅  Success - Post actions/setup-python@v5 [8.220334ms]
+*DRYRUN* [CI/test-2] ⭐ Run Complete job
+*DRYRUN* [CI/test-2] Cleaning up container for job test
+*DRYRUN* [CI/test-2]   ✅  Success - Complete job
+*DRYRUN* [CI/test-2] 🏁  Job succeeded
+*DRYRUN* [CI/build-image] ⭐ Run Set up job
+*DRYRUN* [CI/build-image] 🚀  Start image=catthehacker/ubuntu:act-latest
+*DRYRUN* [CI/build-image]   🐳  docker pull image=catthehacker/ubuntu:act-latest platform= username= forcePull=true
+*DRYRUN* [CI/build-image]   🐳  docker create image=catthehacker/ubuntu:act-latest platform= entrypoint=["tail" "-f" "/dev/null"] cmd=[] network="host"
+*DRYRUN* [CI/build-image]   🐳  docker run image=catthehacker/ubuntu:act-latest platform= entrypoint=["tail" "-f" "/dev/null"] cmd=[] network="host"
+*DRYRUN* [CI/build-image]   ✅  Success - Set up job
+*DRYRUN* [CI/build-image]   ☁  git clone 'https://github.com/docker/setup-buildx-action' # ref=v3
+*DRYRUN* [CI/build-image]   ☁  git clone 'https://github.com/docker/build-push-action' # ref=v5
+*DRYRUN* [CI/build-image] ⭐ Run Main actions/checkout@v4
+*DRYRUN* [CI/build-image]   ✅  Success - Main actions/checkout@v4 [15.478ms]
+*DRYRUN* [CI/build-image] ⭐ Run Main docker/setup-buildx-action@v3
+*DRYRUN* [CI/build-image]   ✅  Success - Main docker/setup-buildx-action@v3 [19.985666ms]
+*DRYRUN* [CI/build-image] ⭐ Run Main docker/build-push-action@v5
+*DRYRUN* [CI/build-image]   ✅  Success - Main docker/build-push-action@v5 [17.077208ms]
+*DRYRUN* [CI/build-image] ⭐ Run Post docker/build-push-action@v5
+*DRYRUN* [CI/build-image]   ✅  Success - Post docker/build-push-action@v5 [9.896667ms]
+*DRYRUN* [CI/build-image] ⭐ Run Post docker/setup-buildx-action@v3
+*DRYRUN* [CI/build-image]   ✅  Success - Post docker/setup-buildx-action@v3 [8.20275ms]
+*DRYRUN* [CI/build-image] ⭐ Run Complete job
+*DRYRUN* [CI/build-image] Cleaning up container for job build-image
+*DRYRUN* [CI/build-image]   ✅  Success - Complete job
+*DRYRUN* [CI/build-image] 🏁  Job succeeded

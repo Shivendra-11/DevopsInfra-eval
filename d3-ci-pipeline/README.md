@@ -6,7 +6,11 @@ Push or PR to `main`/`master`.
 
 ## Local run
 
-Install [act](https://github.com/nektos/act) or run stages manually:
+```bash
+./scripts/verify.sh
+```
+
+Or install [act](https://github.com/nektos/act) and run stages manually:
 
 ```bash
 ruff check app tests

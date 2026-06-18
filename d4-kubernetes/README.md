@@ -2,9 +2,15 @@
 
 ## Prerequisites
 
-- kind, kubectl, Docker
+- kind, kubectl, Docker, skopeo (for corporate TLS workaround)
 
-## Commands
+## Verify
+
+```bash
+./scripts/verify.sh
+```
+
+## Manual commands
 
 ```bash
 # Create cluster

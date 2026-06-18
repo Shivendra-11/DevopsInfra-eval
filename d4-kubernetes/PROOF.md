@@ -1,20 +1,36 @@
 # D4 — Kubernetes — Proof
 
-## Manifest validation
+## kubeconform + kubectl dry-run
 
-All 5 YAML manifests parse successfully (see `dry-run.log`).
-
-## Cluster apply
-
-Requires kind + Docker. When available:
-
-```bash
-kind create cluster --name devops-eval
-kubectl apply -f manifests/
-kubectl rollout status deployment/devops-eval-app -n devops-eval
-kubectl port-forward svc/devops-eval-svc 8080:80 -n devops-eval
-curl -s http://localhost:8080/
-kind delete cluster --name devops-eval
+```
+Summary: 5 resources found in 5 files - Valid: 5, Invalid: 0, Errors: 0, Skipped: 0
+configmap/app-config created (dry run)
+deployment.apps/devops-eval-app created (dry run)
+...
 ```
 
-Cluster apply skipped in this environment (no Docker/kind).
+See `dry-run.log`.
+
+## kind cluster apply
+
+```
+deployment "devops-eval-app" successfully rolled out
+```
+
+See `apply.log`.
+
+## curl proof
+
+```bash
+kubectl port-forward svc/devops-eval-svc 18080:80 -n devops-eval
+curl http://127.0.0.1:18080/
+```
+
+Returns nginx welcome page — see `curl-proof.log`.
+
+## Verify
+
+```bash
+./scripts/verify.sh
+kind delete cluster --name devops-eval
+```

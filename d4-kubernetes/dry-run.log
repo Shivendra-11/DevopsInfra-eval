@@ -1,6 +1,8 @@
-OK manifests/configmap.yaml
-OK manifests/deployment.yaml
-OK manifests/ingress.yaml
-OK manifests/namespace.yaml
-OK manifests/service.yaml
-Validated 5 manifests
+=== D4 Step 1: kubeconform validation ===
+Summary: 5 resources found in 5 files - Valid: 5, Invalid: 0, Errors: 0, Skipped: 0
+=== kubectl dry-run (client) ===
+configmap/app-config created (dry run)
+deployment.apps/devops-eval-app created (dry run)
+ingress.networking.k8s.io/devops-eval-ingress created (dry run)
+namespace/devops-eval created (dry run)
+service/devops-eval-svc created (dry run)
